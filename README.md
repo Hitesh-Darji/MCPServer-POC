@@ -1,4 +1,4 @@
-# 🔌 MCP Server POC - Azure Functions
+# 🔌 MCP Server POC - ASP.NET Core
 
 ## 📖 What is MCP?
 
@@ -11,7 +11,7 @@
 ```
 ┌─────────────────────┐      ┌─────────────────────┐       ┌─────────────────────┐
 │   AI Client         │      │   MCP Server        │       │   Employee API      │
-│   (Copilot)         │────▶│   (Azure Functions) │────▶  │   (ASP.NET Core)    │
+│   (Copilot)         │────▶│   (ASP.NET Core)    │────▶  │   (ASP.NET Core)    │
 │                     │ MCP  │                     │HTTP   │                     │
 └─────────────────────┘      └─────────────────────┘       └─────────────────────┘
                                      │                           │
@@ -29,7 +29,8 @@
 
 ## 🚀 Features
 
-- ✅ **MCP Server** - Azure Functions-based MCP server implementation
+- ✅ **MCP Server** - ASP.NET Core MCP server using the official C# MCP SDK (`ModelContextProtocol.AspNetCore`), Streamable HTTP transport
+- ✅ **Read-only tools** - Only GET calls to the API; tools are annotated `readOnlyHint`
 - ✅ **MCP Tools** - Expose API operations as discoverable tools for AI agents
 - ✅ **Employee REST API** - Full CRUD operations with Swagger documentation
 - ✅ **SQLite Database** - Lightweight, file-based database with seed data
@@ -39,7 +40,7 @@
 ## 🛠️ MCP Tools Implemented
 
 ### 1. `get_all_employees`
-Fetches all employees from the database.
+Fetches all employees (sensitive fields such as Aadhaar number are not exposed).
 
 ### 2. `get_employee_by_id`
 Fetches a specific employee by their ID.
@@ -63,10 +64,18 @@ The API will be available at:
 ### 3. Start the MCP Server
 
 cd McpServer
-func start --port 7071
+dotnet run
 
+The MCP endpoint is available at: `http://localhost:5100/mcp`
+(health check: `http://localhost:5100/health`)
 
-The MCP Server will expose tools at: `http://localhost:7071`
+The Employee API address is configured in `McpServer/appsettings.json` (`EmployeeApi:BaseUrl`).
+
+### 4. Test with MCP Inspector
+
+npx @modelcontextprotocol/inspector
+
+Choose **Streamable HTTP** and enter `http://localhost:5100/mcp`.
 
 ## 🔗 Connecting to AI Client (Visual Studio Copilot)
 To connect your MCP server to Visual Studio Copilot:
@@ -76,8 +85,8 @@ To connect your MCP server to Visual Studio Copilot:
 3. Click **Add** to add a new MCP server
 4. Configure the following:
    - **Name**: `Employee MCP Server`
-   - **URL**: `http://localhost:7071/runtime/webhooks/mcp/sse`
-   - **Type**: `SSE`
+   - **URL**: `http://localhost:5100/mcp`
+   - **Type**: `HTTP`
 5. Click **OK** to save
 6.  Restart Visual Studio to apply the changes
 
