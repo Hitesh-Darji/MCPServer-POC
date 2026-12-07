@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Employees.Api", "Employee.Api\Employees.Api.csproj", "{02584A1B-06A5-4E39-9FF7-7FA10E0FBC73}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "McpServerPOC", "McpServer\McpServerPOC.csproj", "{42C87213-7CFE-3966-F05A-2145487B40B8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02584A1B-06A5-4E39-9FF7-7FA10E0FBC73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02584A1B-06A5-4E39-9FF7-7FA10E0FBC73}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02584A1B-06A5-4E39-9FF7-7FA10E0FBC73}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02584A1B-06A5-4E39-9FF7-7FA10E0FBC73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42C87213-7CFE-3966-F05A-2145487B40B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42C87213-7CFE-3966-F05A-2145487B40B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42C87213-7CFE-3966-F05A-2145487B40B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42C87213-7CFE-3966-F05A-2145487B40B8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E4205368-6C4F-459B-A909-AEB182E165A2}
+	EndGlobalSection
+EndGlobal
